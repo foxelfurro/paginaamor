@@ -48,3 +48,8 @@ section {
 .overflow-y-auto {
   overscroll-behavior: contain;
 }
+
+/* En tu CSS global */
+.touch-manipulation {
+  touch-action: manipulation; /* Mejora respuesta táctil */
+}
