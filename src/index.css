@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+/* Forzamos que el scroll sea suave y que no haya scrollbars feas */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden; /* Importante: el scroll lo manejará el Main, no el body */
+  background-color: #F9F6F0; /* Color vintage-beige */
+}
+
+/* Estilo para que el texto se vea pro */
+.font-serif {
+  font-family: 'Playfair Display', serif;
+}
+
+/* Ajuste específico para Safari */
+.snap-y {
+  -webkit-overflow-scrolling: touch; /* Hace que el scroll sea fluido en iOS */
+  scroll-snap-type: y mandatory;
+}
+
+section {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  /* Evita que Safari intente estirar el elástico del scroll al final */
+  overscroll-behavior-y: none; 
+}
+
+/* Hacer que el scroll interno sea sutil */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 3px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(58, 90, 64, 0.2); /* verde vintage clarito */
+  border-radius: 10px;
+}
+
+/* IMPORTANTE: Evita que el scroll de la carta active el snap del padre 
+   hasta que no sea necesario */
+.overflow-y-auto {
+  overscroll-behavior: contain;
+}
